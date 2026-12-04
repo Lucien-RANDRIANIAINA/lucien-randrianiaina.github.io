@@ -70,9 +70,12 @@ filter:drop-shadow(0 6px 22px rgba(56,189,248,.28))}
 /* about + why */
 .about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
 .about p{color:var(--text2);margin:0 0 14px}
-.traits{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
-.traits div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font-weight:700;display:flex;gap:10px;align-items:center}
-.traits svg{color:var(--blue)}
+.traits{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+.traits div{position:relative;isolation:isolate;display:flex;align-items:center;gap:16px;min-height:84px;padding:18px 20px;border:2px solid #1E3A8A;border-radius:16px;background:linear-gradient(135deg,#EEF2F8 0%,#D5DDEA 60%,#B4C0D4 100%);color:var(--navy);font-weight:600;font-size:1.02rem;line-height:1.2;box-shadow:0 10px 22px -14px rgba(11,27,50,.45);transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+.traits div::before{content:"";position:absolute;inset:6px;z-index:-1;border-radius:11px;background:#fff}
+@media(prefers-reduced-motion:no-preference){.traits div:hover{transform:translateY(-4px);box-shadow:0 18px 30px -16px rgba(30,58,138,.55)}.traits div:hover svg{transform:rotate(-8deg) scale(1.08)}}
+@media(max-width:520px){.traits{grid-template-columns:1fr}}
+.traits svg{box-sizing:border-box;width:46px;height:46px;padding:12px;border-radius:12px;background:#E3E9F2;color:#1E40AF;flex:none;transition:transform .3s}
 @media(max-width:860px){.about{grid-template-columns:1fr}}
 /* cards */
 .grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
@@ -293,10 +296,13 @@ dialog .car{margin:-28px -28px 18px;border-radius:18px 18px 0 0;overflow:hidden}
 .laser-border::before{content:"";position:absolute;width:200%;height:200%;top:-50%;left:-50%;background:conic-gradient(transparent 70%,#38BDF8,#2563EB,transparent 90%);animation:rotate-border 3s linear infinite}
 .sv-body{position:relative;width:100%;height:100%;background:rgba(248,250,252,.92);border-radius:24px;padding:26px;z-index:2;overflow:hidden;border:1px solid #E2E8F0;backdrop-filter:blur(40px) saturate(200%);display:flex;flex-direction:column;gap:14px;box-shadow:0 40px 80px -20px rgba(0,0,0,.08)}
 .sv-body>*{position:relative}
-.system-tag{display:block;font-size:.6rem;text-transform:uppercase;letter-spacing:5px;color:var(--blue);margin-bottom:10px;font-weight:700}
-.sv-title{display:flex;gap:12px;align-items:center}
-.sv-ico{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#EFF6FF;color:var(--blue);flex:none}
-.sv-title h3{font:500 1.25rem/1.15 Sora,system-ui,sans-serif;letter-spacing:-.5px;color:#000}.sv-title b{font-weight:800}
+.sv-body header{position:static;top:auto;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;padding:0}
+.system-tag{display:inline-block;font-size:.68rem;text-transform:uppercase;letter-spacing:4px;color:#fff;background:linear-gradient(90deg,#1D4ED8,#2563EB);padding:6px 12px;border-radius:5px;margin-bottom:10px;font-weight:700}
+.sv-title{display:flex;align-items:center;gap:16px;background:var(--navy);border-radius:12px;padding:8px 18px 8px 0;min-height:48px;box-shadow:0 14px 28px -16px rgba(11,27,50,.7)}
+.sv-ico{display:grid;place-items:center;width:56px;height:56px;margin:-4px 0;border-radius:14px;background:#fff;color:#1D4ED8;flex:none;box-shadow:0 10px 22px -10px rgba(11,27,50,.55);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.sv-ico svg{width:26px;height:26px}
+@media(prefers-reduced-motion:no-preference){.sv-frame:hover .sv-ico{transform:rotate(-6deg) scale(1.08)}}
+.sv-title h3{font:500 1.25rem/1.15 Sora,system-ui,sans-serif;letter-spacing:-.5px;color:#fff;margin:0}.sv-title b{font-weight:800;color:#3B82F6}
 .sv-body .description{font-size:.88rem;color:rgba(0,0,0,.6);line-height:1.6;margin:0}
 .metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .metrics.more{display:none;margin:0;padding:0}.metrics.more.show{display:grid}
@@ -431,6 +437,8 @@ const P={
  video:"m22 8-6 4 6 4V8zM2 6h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2z",
  db:"M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0M3 5a9 3 0 0 0 18 0 9 3 0 0 0-18 0",
  chip:"M9 9h6v6H9zM9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2",
+ brush:"m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z",
+ gear:"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
  spark:"M12 3l2.5 6.5L21 12l-6.500 2.500L12 21l-2.500-6.500L3 12l6.500-2.500z",
  check:"M20 6 9 17l-5-5",user:"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
  brain:"M12 2a4 4 0 0 0-4 4v1a4 4 0 0 0-2 7 4 4 0 0 0 6 4V2z",
@@ -476,7 +484,7 @@ e:{name:"Please enter your name (2 characters minimum).",email:"Please enter a v
 sending:"Sending…",sent:"Message sent. Thank you, I will reply soon.",fail:"The message could not be sent. Please try again or email me directly.",noconf:"The form is not configured yet. Please contact me by email or WhatsApp.",wait:"Please wait a few seconds before sending again.",
 foot:"Freelance Digital Services · Antananarivo, Madagascar"},
 fr:{nHome:"Accueil",nAbout:"À propos",nServices:"Services",nPortfolio:"Portfolio",nSkills:"Compétences",nContact:"Contact",talk:"Parlons-en",
-hello:"Bonjour, je suis Lucien Randrianiaina",h1:"Votre partenaire digital pour des solutions créatives et techniques.",
+hello:"",h1:"Votre partenaire digital pour des solutions créatives et techniques.",
 h1sub:"J'aide les entrepreneurs et les entreprises à se développer grâce au développement web, à l'assistance virtuelle, au design créatif et aux services digitaux.",
 h1short:"De la création de sites web à la gestion de tâches digitales, en passant par les visuels et le montage vidéo, je propose un soutien digital flexible, adapté à vos besoins.",
 ctaServ:"Découvrir mes services",remote:"Disponible en freelance à distance",
@@ -574,7 +582,7 @@ function render(){
  t.areas.forEach((a,i)=>{const ang=(i/6)*2*Math.PI-Math.PI/2;const n=document.createElement("div");n.className="node";n.style.left=50+42*Math.cos(ang)+"%";n.style.top=50+42*Math.sin(ang)+"%";n.innerHTML=`<i>${ic(SK[(i+1)%6===0?5:i===0?1:i===1?0:i])}</i>${a}`;o.appendChild(n)});
  $("#core").innerHTML=CONFIG.photo?`<img src="${CONFIG.photo}" alt="Lucien Randrianiaina">`:"L";
  $("#aboutTxt").innerHTML=t.about.map(p=>`<p>${p}</p>`).join("");
- $("#traits").innerHTML=["spark","brain","check","puzzle","user","book"].map((k,i)=>`<div>${ic(k)}${t.traits[i]}</div>`).join("");
+ $("#traits").innerHTML=["spark","brush","check","gear","user","book"].map((k,i)=>`<div>${ic(k)}${t.traits[i]}</div>`).join("");
  $("#svc").innerHTML=S.map((s,i)=>{const c=s[lang],w=c.t.split(" "),la=w.pop(),m=c.l.map((x,k)=>`<div class="metric-box"><span class="metric-label">${String(k+1).padStart(2,"0")}</span><span class="metric-value">${x}</span></div>`);
  return`<div class="sv-wrap"><div class="sv-frame"><div class="laser-border"></div><article class="sv-body"><div class="grid-overlay"></div><div class="sweep"></div><header><span class="system-tag">${String(i+1).padStart(2,"0")} / Service</span><div class="sv-title"><span class="sv-ico">${ic(SK[i])}</span><h3>${w.join(" ")} <b>${la}</b></h3></div></header><p class="description">${c.d}</p>${c.tech?tg(c.tech):""}<div class="metrics">${m.slice(0,4).join("")}</div><div class="metrics more" id="m${i}">${m.slice(4).join("")}</div><div class="benefit">${c.b}</div><div class="sv-row"><button class="action-btn g" data-m="${i}" aria-expanded="false">${t.details}</button><a class="action-btn" href="#contact" data-q="${i}">${t.quote}</a></div></article></div></div>`}).join("");
  $("#filters").innerHTML=["all","web","design","video","data","social","embedded"].map(k=>`<button data-c="${k}" aria-pressed="${k===cat}">${t.cats[k]}</button>`).join("");
